@@ -1,0 +1,36 @@
+# Netlify deployment config for the frontend (React/Vite). The backend
+# (Node/Express/MySQL) is NOT deployed by Netlify — it is deployed
+# separately (e.g. Render/Railway) and reached via VITE_API_URL. See
+# DEPLOYMENT.md for the full production setup.
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# React Router uses client-side routing — without this, a direct browser
+# load/refresh of e.g. /stay/valley-view-room or /admin/login would 404 at
+# Netlify's edge before React Router ever runs. This serves index.html for
+# any path Netlify can't otherwise match (built assets under /assets/* still
+# resolve directly, this only catches everything else), and React Router
+# takes over from there.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Defense in depth alongside robots.txt's "Disallow: /admin" and each admin
+# page's own <meta name="robots" content="noindex,nofollow">  — none of
+# these replace real access control, which is enforced entirely server-side
+# by the backend's JWT auth (see backend/src/middleware/adminAuth.js).
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Vite content-hashes every filename under /assets/, so a given filename's
+# content never changes — safe to cache aggressively and indefinitely.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

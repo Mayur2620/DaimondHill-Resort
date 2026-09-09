@@ -1,0 +1,71 @@
+# Render Blueprint for the Diamond Hill Resort backend (Node/Express/MySQL).
+# This documents the exact settings the backend needs — it is optional to
+# use via Render's "New Blueprint" flow; entering these same values manually
+# in the Render dashboard (Part 12 of the deployment phase) works identically.
+#
+# No secret values live here. Every sensitive variable is declared with
+# `sync: false`, which tells Render to prompt for the real value in its
+# dashboard instead of storing it in this file — nothing below should ever
+# be edited to contain a real credential.
+services:
+  - type: web
+    name: diamond-hill-resort-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # PORT is injected automatically by Render — do not set it manually.
+      - key: TRUST_PROXY
+        value: "true" # Render sits exactly one reverse-proxy hop in front of the app.
+      - key: FRONTEND_URL
+        sync: false # e.g. https://diamondhillresort.netlify.app or the final custom domain
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        sync: false # "true" if the managed MySQL provider requires TLS
+      - key: DB_CONNECTION_LIMIT
+        sync: false
+      - key: JWT_SECRET
+        sync: false # long, random, unique — never reused from development
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: GOOGLE_PLACE_ID
+        sync: false
+      - key: EMAIL_ENABLED
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: Diamond Hill Resort
+      - key: MAIL_FROM_EMAIL
+        sync: false
+      - key: ADMIN_NOTIFICATION_EMAIL
+        sync: false

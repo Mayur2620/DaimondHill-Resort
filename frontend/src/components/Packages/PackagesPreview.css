@@ -1,0 +1,126 @@
+.packages-preview {
+  background: var(--color-bg);
+  padding-block: 120px;
+}
+
+.packages-preview__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 48px;
+}
+
+.packages-preview__heading {
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.15;
+}
+
+.packages-preview__description {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.packages-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.packages-preview-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.packages-preview-card:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-4px);
+}
+
+.packages-preview-card__media {
+  height: 180px;
+  background: var(--color-bg-elevated);
+  overflow: hidden;
+}
+
+.packages-preview-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.packages-preview-card:hover .packages-preview-card__media img {
+  transform: scale(1.05);
+}
+
+.packages-preview-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 22px 24px;
+  flex: 1;
+}
+
+.packages-preview-card__title {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.packages-preview-card__description {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.packages-preview-card__price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.packages-preview-card__link {
+  margin-top: auto;
+  padding-top: 8px;
+  width: 100%;
+}
+
+.packages-preview__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .packages-preview {
+    padding-block: 96px;
+  }
+
+  .packages-preview__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .packages-preview {
+    padding-block: 72px;
+  }
+
+  .packages-preview__header {
+    margin-bottom: 32px;
+  }
+
+  .packages-preview__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

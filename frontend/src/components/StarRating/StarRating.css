@@ -1,0 +1,10 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-gold);
+}
+
+.star-rating__icon {
+  flex-shrink: 0;
+}

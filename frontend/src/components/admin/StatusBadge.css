@@ -1,0 +1,61 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-badge--new {
+  background: var(--admin-info-bg);
+  color: var(--admin-info);
+  border-color: var(--admin-info-border);
+}
+
+.status-badge--contacted {
+  background: #fbf3e6;
+  color: #9a6b1e;
+  border-color: #f0ddb6;
+}
+
+.status-badge--confirmed {
+  background: var(--admin-success-bg);
+  color: var(--admin-success);
+  border-color: var(--admin-success-border);
+}
+
+.status-badge--closed {
+  background: var(--admin-surface-alt);
+  color: var(--admin-text-faint);
+  border-color: var(--admin-border-strong);
+}
+
+/* Booking-specific statuses. "contacted" and "confirmed" reuse the enquiry
+   colors above — the same words carry the same meaning in both contexts. */
+.status-badge--pending {
+  background: var(--admin-info-bg);
+  color: var(--admin-info);
+  border-color: var(--admin-info-border);
+}
+
+.status-badge--checked_in {
+  background: #e8f2f2;
+  color: #2d6b6b;
+  border-color: #c3dede;
+}
+
+.status-badge--checked_out {
+  background: var(--admin-surface-alt);
+  color: var(--admin-text-faint);
+  border-color: var(--admin-border-strong);
+}
+
+.status-badge--cancelled {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger);
+  border-color: var(--admin-danger-border);
+}
