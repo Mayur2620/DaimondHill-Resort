@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #f6f5ef;
+  color: #2b332e;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase tracking-label text-ink/70;
+  }
+
+  .section-pad {
+    @apply px-6 md:px-10 lg:px-16;
+  }
+}
