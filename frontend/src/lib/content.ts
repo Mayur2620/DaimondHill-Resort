@@ -7,7 +7,7 @@
 // stay" CTA below redirects straight to the resort's WhatsApp with a
 // contextual, pre-filled message instead.
 
-import { whatsappCta } from './contact'
+import { directionsLink, whatsappCta } from './contact'
 
 export const navLinks = [
   { label: 'Our resort', href: '#resort' },
@@ -24,7 +24,7 @@ export const hero = {
   description: 'Slow mornings. Riverside moments. And a little more room to breathe.',
   primaryCta: { label: 'Find your escape', href: '#stays' },
   secondaryCta: { label: 'Discover the resort', href: '#resort' },
-  image: '/images/resort/aerial-river-bend-far.jpg',
+  image: '/images/photos/aerial-river-bend-far.webp',
   badge: 'Nature stays closer',
   footLeft: 'A riverside state of mind',
   footRight: 'Take a breath. Stay a while.',
@@ -47,11 +47,11 @@ export const about = {
   tag: 'Nature stays closer.',
   images: {
     main: {
-      src: '/images/resort/aerial-wide-river-fields.jpg',
+      src: '/images/photos/aerial-wide-river-fields.webp',
       alt: 'Aerial view of the river winding past green fields and Diamond Hill Resort',
     },
     secondary: {
-      src: '/images/resort/hills-and-resort.jpg',
+      src: '/images/photos/hills-and-resort.webp',
       alt: 'The resort grounds set against the forested hills near Kondhavale',
     },
     caption: 'A quieter kind of beautiful.',
@@ -79,7 +79,7 @@ export const stays = {
         'Make yourself at home in the resort’s green surroundings. Ask about rooms, group accommodation, and the right fit for your visit.',
       cta: { label: 'Enquire about a stay', ...whatsappCta('Hi Diamond Hill Resort, I’d like to enquire about a room stay.') },
       image: {
-        src: '/images/resort/guesthouse-exterior.jpg',
+        src: '/images/photos/guesthouse-exterior.webp',
         alt: 'A two-storey guest house at Diamond Hill Resort surrounded by greenery',
       },
     },
@@ -90,7 +90,7 @@ export const stays = {
         'For the ones who feel at home under an open sky. Let us know you’re interested in camping and find out what’s possible for your dates.',
       cta: { label: 'Explore camping options', ...whatsappCta('Hi Diamond Hill Resort, I’m interested in camping options.') },
       image: {
-        src: '/images/resort/aerial-camping-riverbank.jpg',
+        src: '/images/photos/aerial-camping-riverbank.webp',
         alt: 'Aerial view of the riverside camping grounds at Diamond Hill Resort',
       },
     },
@@ -126,7 +126,7 @@ export const experiences = {
       heading: 'Follow the slower current.',
       description: 'Find a spot by the riverside. Let the view do the talking.',
       image: {
-        src: '/images/resort/riverside-rafting.jpg',
+        src: '/images/photos/riverside-rafting.webp',
         alt: 'A red rafting boat resting by the riverside at Diamond Hill Resort',
       },
     },
@@ -135,7 +135,7 @@ export const experiences = {
       heading: 'Take the scenic pause.',
       description: 'Trade the usual view for palms, fields, and a wider sky.',
       image: {
-        src: '/images/resort/aerial-river-bend-mid.jpg',
+        src: '/images/photos/aerial-river-bend-mid.webp',
         alt: 'River winding through palm-lined green fields near the resort',
       },
     },
@@ -144,7 +144,7 @@ export const experiences = {
       heading: 'Make time for your people.',
       description: 'Long conversations. Shared stories. Nowhere else to be.',
       image: {
-        src: '/images/resort/aerial-river-bend-near.jpg',
+        src: '/images/photos/aerial-river-bend-near.webp',
         alt: 'Forested hillside and riverbank surrounding the resort grounds',
       },
     },
@@ -156,7 +156,7 @@ export const dayPlanner = {
   headingPlain: 'Less on the agenda.',
   headingItalic: 'More in the moment.',
   image: {
-    src: '/images/resort/aerial-resort-grounds.jpg',
+    src: '/images/photos/aerial-resort-grounds.webp',
     alt: 'Resort grounds beside the river at Diamond Hill Resort',
   },
   imageCaption: 'Inspiration for your stay',
@@ -199,9 +199,15 @@ export const groupGetaway = {
   chips: ['Family time', 'Friends’ getaway', 'Special occasions'],
   cta: { label: 'Plan a group getaway', ...whatsappCta('Hi Diamond Hill Resort, I’d like to plan a group getaway.') },
   image: {
-    src: '/images/resort/aerial-wide-river-fields.jpg',
+    src: '/images/photos/aerial-wide-river-fields.webp',
     alt: 'Aerial view of lush green fields surrounding Diamond Hill Resort',
   },
+}
+
+export const reel = {
+  eyebrow: 'Now showing',
+  headingPlain: 'Scenes from',
+  headingItalic: 'the villa.',
 }
 
 export const gallery = {
@@ -213,15 +219,15 @@ export const gallery = {
   footnote: 'Real places. Real moments. All photos from our resort.',
   viewAllLabel: 'View all 9 photos',
   photos: [
-    { caption: 'A riverside escape', src: '/images/resort/aerial-wide-river-fields.jpg' },
-    { caption: 'Every shade of green', src: '/images/resort/aerial-river-bend-far.jpg' },
-    { caption: 'Down by the river', src: '/images/resort/riverside-rafting.jpg' },
-    { caption: 'Room to breathe', src: '/images/resort/guesthouse-exterior.jpg' },
-    { caption: 'Make yourself at home', src: '/images/resort/hills-and-resort.jpg' },
-    { caption: 'Closer to the outdoors', src: '/images/resort/aerial-camping-riverbank.jpg' },
-    { caption: 'Around the resort', src: '/images/resort/aerial-resort-grounds.jpg' },
-    { caption: 'A warm welcome', src: '/images/resort/aerial-river-bend-mid.jpg' },
-    { caption: 'Nature, from above', src: '/images/resort/aerial-river-bend-near.jpg' },
+    { caption: 'A riverside escape', tags: ['Riverside', 'Nature'], src: '/images/photos/aerial-wide-river-fields.webp' },
+    { caption: 'Every shade of green', tags: ['Riverside', 'Nature'], src: '/images/photos/aerial-river-bend-far.webp' },
+    { caption: 'Down by the river', tags: ['Riverside'], src: '/images/photos/riverside-rafting.webp' },
+    { caption: 'Room to breathe', tags: ['Stays'], src: '/images/photos/guesthouse-exterior.webp' },
+    { caption: 'Make yourself at home', tags: ['Stays', 'Nature'], src: '/images/photos/hills-and-resort.webp' },
+    { caption: 'Closer to the outdoors', tags: ['Riverside', 'Stays'], src: '/images/photos/aerial-camping-riverbank.webp' },
+    { caption: 'Around the resort', tags: ['Stays', 'Nature'], src: '/images/photos/aerial-resort-grounds.webp' },
+    { caption: 'A warm welcome', tags: ['Nature'], src: '/images/photos/aerial-river-bend-mid.webp' },
+    { caption: 'Nature, from above', tags: ['Nature'], src: '/images/photos/aerial-river-bend-near.webp' },
   ],
 }
 
@@ -232,9 +238,9 @@ export const nearby = {
   description: 'Make Diamond Hill your starting point for the Koyna region. Ask the resort about access and local conditions before setting out.',
   cta: { label: 'Ask about local outings', ...whatsappCta('Hi Diamond Hill Resort, I’d like to ask about local outings near Koyna.') },
   places: [
-    { icon: 'Waves', name: 'Koyna Dam', description: 'A change of scene by the water.', note: 'View on Maps' },
-    { icon: 'Droplets', name: 'Ozarde Waterfall', description: 'A little closer to the wild.', note: 'View on Maps' },
-    { icon: 'Mountain', name: 'Koyna Wildlife Sanctuary', description: 'Explore the region’s greener side.', note: 'View on Maps' },
+    { icon: 'Waves', name: 'Koyna Dam', mapQuery: 'Koyna Dam, Maharashtra', description: 'A change of scene by the water.', note: 'View on Maps' },
+    { icon: 'Droplets', name: 'Ozarde Waterfall', mapQuery: 'Ozarde Waterfall, Maharashtra', description: 'A little closer to the wild.', note: 'View on Maps' },
+    { icon: 'Mountain', name: 'Koyna Wildlife Sanctuary', mapQuery: 'Koyna Wildlife Sanctuary, Maharashtra', description: 'Explore the region’s greener side.', note: 'View on Maps' },
   ],
 }
 
@@ -264,7 +270,7 @@ export const location = {
   cardLabel: 'Meet you here.',
   cardSub: 'Kondhavale, Maharashtra',
   image: {
-    src: '/images/resort/aerial-river-bend-mid.jpg',
+    src: '/images/photos/aerial-river-bend-mid.webp',
     alt: 'Aerial view of the resort grounds beside the river',
   },
   callToAction: { label: 'Get directions' },
@@ -326,7 +332,7 @@ export const footer = {
   planCta: { label: 'Plan your stay', ...whatsappCta('Hi Diamond Hill Resort, I’d like to plan my stay.') },
   copyright: '© 2026 Diamond Hill Resort. All rights reserved.',
   legalLinks: [
-    { label: 'Find us on Google', href: '#' },
+    { label: 'Find us on Google', href: directionsLink },
     { label: 'Privacy', href: '/privacy' },
     { label: 'Back to top', href: '#top' },
   ],

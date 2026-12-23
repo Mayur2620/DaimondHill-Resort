@@ -2,12 +2,13 @@ import Image from 'next/image'
 import { finalCta } from '@/lib/content'
 import { contactInfo, callLink } from '@/lib/contact'
 import Reveal from './Reveal'
+import { Fireflies } from './JungleArt'
 
 function PawPrint({ style }: { style?: React.CSSProperties }) {
   return (
     <svg
       viewBox="-16 -20 32 28"
-      className="absolute h-7 w-7 text-white/10 sm:h-8 sm:w-8"
+      className="paw-step absolute h-7 w-7 text-white/20 sm:h-8 sm:w-8"
       style={style}
       fill="currentColor"
       aria-hidden="true"
@@ -42,7 +43,7 @@ export default function FinalCta() {
         {pawTrail.map((paw, i) => (
           <PawPrint
             key={i}
-            style={{ left: paw.left, top: paw.top, transform: `translate(-50%, -50%) rotate(${paw.rotate}deg)` }}
+            style={{ animationDelay: `${i * 0.45}s`, left: paw.left, top: paw.top, transform: `translate(-50%, -50%) rotate(${paw.rotate}deg)` }}
           />
         ))}
         <Image
@@ -51,9 +52,11 @@ export default function FinalCta() {
           width={1000}
           height={1070}
           // Faint behind the text, brighter below it where the tiger stands.
-          className="absolute -bottom-8 left-1/2 h-[340px] w-auto max-w-none -translate-x-1/2 opacity-70 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.25)_60%,black_70%)] md:h-[480px]"
+          className="absolute -bottom-8 left-1/2 h-[340px] w-auto max-w-none -translate-x-1/2 opacity-70 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.25)_60%,black_70%,black_84%,transparent_93%)] md:h-[480px]"
         />
       </div>
+
+      <Fireflies count={14} seed={41} />
 
       <div className="relative z-10 mx-auto max-w-2xl opacity-80">
         <Reveal>

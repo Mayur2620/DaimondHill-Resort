@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Expand, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { gallery } from '@/lib/content'
 import Reveal from './Reveal'
@@ -12,7 +13,8 @@ export default function Gallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const photos = gallery.photos
-  const visible = photos.slice(0, 8)
+  const showAll = activeFilter === gallery.filters[0]
+  const visible = photos.filter((p) => showAll || p.tags.includes(activeFilter))
 
   function openLightbox(i: number) {
     setLightboxIndex(i)
@@ -27,21 +29,34 @@ export default function Gallery() {
     })
   }
 
+  const isOpen = lightboxIndex !== null
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null)
+      if (e.key === 'ArrowRight') setLightboxIndex((i) => (i === null ? i : (i + 1) % photos.length))
+      if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i === null ? i : (i - 1 + photos.length) % photos.length))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, photos.length])
+
   return (
-    <section id="gallery" className="section-pad bg-cream-soft py-14 md:py-20">
+    <section id="gallery" className="section-pad overflow-hidden bg-cream-soft py-16 md:py-24">
       <div className="mx-auto max-w-content">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading eyebrow={gallery.eyebrow} plain={gallery.headingPlain} italic={gallery.headingItalic} description={gallery.description} />
 
-          <Reveal delay={0.1}>
-            <div className="flex flex-wrap gap-5">
+          <Reveal delay={0.1} from="right">
+            <div className="flex flex-wrap gap-2">
               {gallery.filters.map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setActiveFilter(f)}
-                  className={`border-b pb-1 text-sm transition ${
-                    activeFilter === f ? 'border-forest text-forest font-semibold' : 'border-transparent text-muted hover:text-ink'
+                  aria-pressed={activeFilter === f}
+                  className={`rounded-full border px-4 py-2 text-sm transition duration-300 ${
+                    activeFilter === f ? 'border-forest-deep bg-forest-deep text-gold-soft' : 'border-line text-muted hover:border-gold hover:text-forest'
                   }`}
                 >
                   {f}
@@ -51,28 +66,40 @@ export default function Gallery() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
+        <div className="mt-10 grid grid-flow-dense grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
+          <AnimatePresence mode="popLayout">
           {visible.map((photo, i) => (
-            <Reveal key={photo.caption} delay={(i % 4) * 0.05} className={i === 1 ? 'col-span-2 row-span-2' : ''}>
+            <motion.div
+              key={photo.src}
+              layout
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className={showAll && i === 1 ? 'col-span-2 row-span-2' : ''}
+            >
               <button
                 type="button"
-                onClick={() => openLightbox(i)}
-                className="group relative block aspect-square w-full overflow-hidden rounded-xl"
+                onClick={() => openLightbox(photos.indexOf(photo))}
+                className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-forest-soft"
               >
                 <Image
                   src={photo.src}
                   alt={photo.caption}
                   fill
-                  sizes="(min-width: 640px) 25vw, 50vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  sizes={showAll && i === 1 ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 25vw, 50vw'}
+                  className="object-cover transition duration-1000 ease-out group-hover:rotate-1 group-hover:scale-[1.12]"
                 />
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/60 to-transparent p-3 text-xs text-white">
+                <span className="absolute inset-2 rounded-xl border border-gold opacity-0 transition duration-500 group-hover:opacity-100" />
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-night/85 to-transparent p-4 pt-10 text-left text-xs text-white transition duration-500 group-hover:pb-6 group-hover:text-gold-soft">
                   {photo.caption}
                   <Expand className="h-3.5 w-3.5" />
                 </span>
               </button>
-            </Reveal>
+            </motion.div>
           ))}
+          </AnimatePresence>
         </div>
 
         <Reveal delay={0.2}>
@@ -81,7 +108,7 @@ export default function Gallery() {
             <button
               type="button"
               onClick={() => openLightbox(0)}
-              className="rounded-md border border-forest px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-forest hover:text-white"
+              className="btn-line border-forest text-forest hover:bg-forest-deep hover:text-gold-soft"
             >
               {gallery.viewAllLabel}
             </button>
@@ -91,7 +118,7 @@ export default function Gallery() {
 
       {lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-night/95 p-4"
           role="dialog"
           aria-modal="true"
           onClick={closeLightbox}

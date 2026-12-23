@@ -1,19 +1,19 @@
-import Image from 'next/image'
 import { MapPin, Phone } from 'lucide-react'
 import { location } from '@/lib/content'
 import { contactInfo, callLink, directionsLink } from '@/lib/contact'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
+import { ParallaxImage } from './Motion'
 
 export default function Location() {
   return (
-    <section className="section-pad bg-cream py-14 md:py-20">
-      <div className="mx-auto grid max-w-content items-center gap-12 md:grid-cols-2 md:gap-16">
-        <Reveal className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src={location.image.src} alt={location.image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+    <section className="section-pad overflow-hidden bg-cream-soft py-16 md:py-24">
+      <div className="mx-auto grid max-w-content items-center gap-20 md:grid-cols-2 md:gap-16">
+        <Reveal from="left" className="relative">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_40px_80px_-35px_rgba(16,43,36,0.7)]">
+            <ParallaxImage src={location.image.src} alt={location.image.alt} sizes="(min-width: 768px) 50vw, 100vw" />
           </div>
-          <div className="absolute inset-x-6 -bottom-8 flex items-center gap-3 rounded-xl bg-white px-5 py-4 shadow-lg">
+          <div className="absolute inset-x-6 -bottom-8 flex items-center gap-3 rounded-2xl border border-gold/50 bg-white px-5 py-4 shadow-lg">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest/10 text-forest">
               <MapPin className="h-4 w-4" />
             </span>
@@ -50,14 +50,14 @@ export default function Location() {
                 href={directionsLink}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-md bg-forest px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-soft"
+                className="btn-gold"
               >
                 {location.callToAction.label}
               </a>
               <a
                 href={location.secondaryAction.href}
                 {...('isExternal' in location.secondaryAction ? { target: '_blank', rel: 'noreferrer' } : {})}
-                className="border-b border-forest pb-1 text-sm font-semibold text-forest"
+                className="link-vine text-sm font-semibold text-forest"
               >
                 {location.secondaryAction.label}
               </a>

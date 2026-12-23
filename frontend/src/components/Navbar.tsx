@@ -21,12 +21,11 @@ export default function Navbar() {
 
   return (
     <header
-      id="top"
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'bg-forest-deep/95 backdrop-blur' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
+        scrolled || open ? 'border-gold/25 bg-night/90 backdrop-blur-md' : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-content items-center justify-between px-6 py-4 md:px-10 lg:px-16">
+      <div className="mx-auto flex max-w-content items-center justify-between px-6 py-3 md:px-10 lg:px-16">
         <a href="#top" className="flex items-center">
           <Image
             src="/images/logo-mark.png"
@@ -34,7 +33,7 @@ export default function Navbar() {
             width={112}
             height={112}
             priority
-            className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+            className={`object-contain transition-all duration-500 ${scrolled ? 'h-12 w-12' : 'h-14 w-14 sm:h-20 sm:w-20'}`}
           />
         </a>
 
@@ -43,9 +42,10 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-white/90 transition hover:text-white"
+              className="group relative py-2 text-sm text-white/90 transition hover:text-gold-soft"
             >
               {link.label}
+              <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
             </a>
           ))}
         </nav>
@@ -54,7 +54,7 @@ export default function Navbar() {
           href={planStayCta.href}
           target="_blank"
           rel="noreferrer"
-          className="hidden rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-cream md:inline-block"
+          className="btn-gold hidden !px-6 !py-2.5 md:inline-flex"
         >
           Plan your stay
         </a>
@@ -71,7 +71,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-white/10 bg-forest-deep px-6 pb-6 pt-2 md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-white/10 bg-night px-6 pb-6 pt-2 md:hidden">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -87,7 +87,7 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-md bg-white px-5 py-3 text-center text-sm font-semibold text-forest"
+            className="btn-gold mt-2"
           >
             Plan your stay
           </a>

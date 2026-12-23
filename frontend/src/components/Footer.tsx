@@ -4,7 +4,7 @@ import { contactInfo, callLink } from '@/lib/contact'
 
 export default function Footer() {
   return (
-    <footer id="find-us" className="section-pad bg-forest-deep pt-16 pb-8 text-white">
+    <footer id="find-us" className="section-pad bg-night pt-12 pb-20 text-white">
       <div className="mx-auto max-w-content">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
           <div>
@@ -20,11 +20,11 @@ export default function Footer() {
 
           {footer.columns.map((col) => (
             <div key={col.heading}>
-              <p className="text-sm font-semibold text-white">{col.heading}</p>
+              <p className="font-display text-lg text-gold-soft">{col.heading}</p>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-sm text-white/70 transition hover:text-white">
+                    <a href={link.href} className="text-sm inline-block text-white/70 transition duration-300 hover:translate-x-1.5 hover:text-gold-soft">
                       {link.label}
                     </a>
                   </li>
@@ -34,7 +34,7 @@ export default function Footer() {
           ))}
 
           <div>
-            <p className="text-sm font-semibold text-white">{footer.planHeading}</p>
+            <p className="font-display text-lg text-gold-soft">{footer.planHeading}</p>
             <a href={callLink} className="mt-4 block text-sm text-white/80">
               {contactInfo.phoneDisplay}
             </a>
@@ -46,18 +46,22 @@ export default function Footer() {
             <a
               href={footer.planCta.href}
               {...('isExternal' in footer.planCta ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className="mt-5 inline-block border-b border-white pb-0.5 text-sm font-semibold"
+              className="mt-5 inline-block link-vine text-sm font-semibold text-gold-soft"
             >
               {footer.planCta.label}
             </a>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-gold/25 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>{footer.copyright}</p>
           <div className="flex flex-wrap gap-5">
             {footer.legalLinks.map((link) => (
-              <a key={link.label} href={link.href} className="hover:text-white">
+              <a
+                key={link.label}
+                href={link.href}
+                {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className="hover:text-white">
                 {link.label}
               </a>
             ))}

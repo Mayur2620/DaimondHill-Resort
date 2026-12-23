@@ -39,6 +39,10 @@ export function buildMapsEmbedUrl(location: string) {
 export const whatsappLink = buildWhatsappLink(contactInfo.whatsappNumber, contactInfo.whatsappMessage)
 export const callLink = buildCallLink(contactInfo.phoneRaw)
 export const mapsEmbedUrl = buildMapsEmbedUrl(contactInfo.mapQuery)
+export function buildMapsSearchUrl(place: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`
+}
+
 export const directionsLink = contactInfo.social.maps
 
 export function externalLinkProps(url?: string) {

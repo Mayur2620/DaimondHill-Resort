@@ -26,10 +26,10 @@ export default function BookingWidget() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative z-10 mx-auto -mt-16 flex w-full max-w-content flex-col gap-6 rounded-2xl bg-white px-6 py-8 shadow-[0_24px_60px_-20px_rgba(22,53,45,0.35)] sm:px-10 md:-mt-14 md:flex-row md:items-center md:justify-between"
+      className="relative z-10 mx-auto -mt-16 flex w-full max-w-content flex-col gap-6 rounded-2xl border border-gold/50 bg-white px-6 py-8 shadow-[0_24px_60px_-20px_rgba(22,53,45,0.35)] sm:px-10 md:-mt-14 md:flex-row md:items-center md:justify-between"
     >
       <div>
-        <p className="label-caps">{bookingWidget.eyebrow}</p>
+        <p className="label-caps text-gold-deep">{bookingWidget.eyebrow}</p>
         <p className="mt-1 font-display text-2xl text-forest">{bookingWidget.heading}</p>
       </div>
 
@@ -70,7 +70,7 @@ export default function BookingWidget() {
 
       <button
         type="submit"
-        className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-forest px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-forest-soft md:w-auto"
+        className="btn-gold w-full whitespace-nowrap md:w-auto"
       >
         <MessageCircle className="h-4 w-4" />
         {bookingWidget.ctaLabel}
