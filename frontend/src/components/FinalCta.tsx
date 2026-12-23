@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { finalCta } from '@/lib/content'
 import { contactInfo, callLink } from '@/lib/contact'
 import Reveal from './Reveal'
@@ -36,7 +37,7 @@ const pawTrail = [
 
 export default function FinalCta() {
   return (
-    <section className="section-pad relative overflow-hidden bg-forest-deep py-16 text-center text-white md:py-24">
+    <section className="section-pad relative overflow-hidden bg-forest-deep pb-24 pt-8 text-center text-white md:pb-36 md:pt-12">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {pawTrail.map((paw, i) => (
           <PawPrint
@@ -44,9 +45,17 @@ export default function FinalCta() {
             style={{ left: paw.left, top: paw.top, transform: `translate(-50%, -50%) rotate(${paw.rotate}deg)` }}
           />
         ))}
+        <Image
+          src="/images/paw-tiger.webp"
+          alt=""
+          width={1000}
+          height={1070}
+          // Faint behind the text, brighter below it where the tiger stands.
+          className="absolute -bottom-8 left-1/2 h-[340px] w-auto max-w-none -translate-x-1/2 opacity-70 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.25)_60%,black_70%)] md:h-[480px]"
+        />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-2xl">
+      <div className="relative z-10 mx-auto max-w-2xl opacity-80">
         <Reveal>
           <p className="label-caps text-white/70">{finalCta.eyebrow}</p>
         </Reveal>
@@ -64,7 +73,7 @@ export default function FinalCta() {
           <a
             href={finalCta.cta.href}
             {...('isExternal' in finalCta.cta ? { target: '_blank', rel: 'noreferrer' } : {})}
-            className="mt-8 inline-block rounded-md bg-white px-7 py-3.5 text-sm font-semibold text-forest transition hover:bg-cream"
+            className="mt-8 inline-block rounded-md border border-white/60 bg-transparent px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
           >
             {finalCta.cta.label}
           </a>
